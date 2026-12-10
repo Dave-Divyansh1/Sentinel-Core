@@ -13,25 +13,26 @@ Sentinel-Core ingests server traffic logs with near-zero runtime overhead, inspe
 ## Project Structure
 ```text
 Sentinel-Core/
-└── c language/
-    ├── sentinel.c       # Core C log parser, signature engine, and webhook dispatcher
-    ├── dashboard.html   # Real-time Tailwind CSS & JS threat monitoring UI
-    ├── traffic.log      # Sample server access log dataset for testing
-    └── alerts.json      # Generated telemetry bridge consumed by the dashboard
+├── sentinel.c       # Core C log parser, signature engine, and webhook dispatcher
+├── dashboard.html   # Real-time Tailwind CSS & JS threat monitoring UI
+├── traffic.log      # Sample server access log dataset for testing
+└── alerts.json      # Generated telemetry bridge consumed by the dashboard
 ```
 
 ## Quickstart
 
 ### 1. Configure Webhook
-Open `c language/sentinel.c` and set your Discord webhook endpoint on line 10:
+Open `sentinel.c` and set your Discord webhook endpoint on line 10:
 ```c
 const char* webhook_url = "YOUR_DISCORD_WEBHOOK_URL";
 ```
 
 ### 2. Compile & Run
 ```bash
-cd "c language"
+# Compile the C engine using GCC
 gcc sentinel.c -o sentinel.exe
+
+# Run analysis against the traffic log
 ./sentinel.exe traffic.log
 ```
 
